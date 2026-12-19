@@ -1,108 +1,379 @@
-# Memora — Phases 1–3
 
-Memora currently has a React + Tailwind frontend, a FastAPI backend, a SQLite database for customer/conversation/message records, and Groq-powered support responses. The Groq secret stays in the backend environment and is never sent to the browser.
+# Memora – Intelligent Customer Support AI Agent
 
-## Requirements
+Memora is an AI-powered customer support assistant designed to make support conversations more continuous, contextual, and personalized. Instead of treating every customer message as an isolated request, Memora aims to retain useful customer context and use previous interactions to provide more relevant support.
 
-- Node.js and npm
+> **Hackathon:** HackwithHyderabad 4.0 – AI Agents That Learn Using Hindsight  
+> **Project Status:** Development in Progress
+
+## 📌 Table of Contents
+
+- [The Problem](#the-problem)
+- [Our Solution](#our-solution)
+- [How Memora Works](#how-memora-works)
+- [Hindsight Memory](#hindsight-memory-and-learning)
+- [Key Features](#key-features)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Environment Variables](#environment-variables)
+- [Implementation Status](#current-implementation-status)
+- [Demo Scenario](#demo-scenario)
+- [Hackathon Alignment](#hackathon-alignment)
+- [Future Enhancements](#future-enhancements)
+- [Security](#security-notes)
+
+## 1. The Problem
+
+Traditional customer support chatbots often behave as if every conversation is new. Customers may have to repeat information about earlier issues, previous troubleshooting steps, preferences, and unresolved requests.
+
+This creates a frustrating support experience and makes it difficult for support teams to provide consistent assistance.
+
+A useful customer support agent should be able to:
+
+- Understand the customer's current question.
+- Remember relevant information from previous interactions.
+- Identify known issues and previously attempted solutions.
+- Avoid repeatedly asking for information already provided.
+- Improve its responses as useful context accumulates.
+
+## 2. Our Solution
+
+**Memora** aims to provide a memory-enabled customer support experience using an AI agent.
+
+The application combines a conversational interface, a backend API, customer and conversation data storage, and an LLM-powered response-generation layer.
+
+Hindsight is the planned persistent-memory layer that will allow the agent to retain, recall, and reflect on information from earlier interactions.
+
+Our goal is to move beyond a stateless chatbot toward an intelligent customer support agent that builds useful context over time.
+
+## 3. How Memora Works
+
+The intended workflow is:
+
+1. **Customer Interaction:** A customer sends a question or describes an issue through the chat interface.
+2. **Customer Context:** The backend identifies the customer and retrieves relevant application data.
+3. **Memory Retrieval:** Once Hindsight is integrated, the agent will recall relevant facts and context from previous interactions.
+4. **AI Response Generation:** The backend sends the current question and available context to the LLM to generate a relevant response.
+5. **Conversation Storage:** Conversation information is stored for future reference.
+6. **Memory Learning:** Hindsight will retain useful information, recall it in later conversations, and support reflection to make responses more context-aware over time.
+
+## 4. Hindsight Memory and Learning
+
+Hindsight is central to the HackwithHyderabad 4.0 problem statement.
+
+It provides three important memory capabilities:
+
+| Capability | Purpose in Memora |
+|---|---|
+| Retain | Store useful information from customer conversations, such as recurring issues, preferences, and previously attempted solutions. |
+| Recall | Retrieve relevant information when the same customer returns with a new question. |
+| Reflect | Identify useful patterns and insights from accumulated interactions to support better future responses. |
+
+### Example Scenario
+
+**First Interaction**
+
+Customer: "My order has been delayed. I have already contacted support about this."
+
+The agent handles the current issue. Relevant information from the conversation can be retained once Hindsight integration is complete.
+
+**Later Interaction**
+
+Customer: "Can you check the status of my order again?"
+
+**Expected Memory-Enabled Experience:**
+
+Memora can recall the relevant earlier conversation and respond with continuity instead of treating the customer as a completely new user.
+
+> **Implementation Note:** Hindsight integration is not yet complete in the current project version. Retain, Recall, and Reflect describe the intended integration and should not be considered live features until implemented and tested.
+
+## 5. Key Features
+
+### Implemented Foundation
+
+- React-based customer-facing interface.
+- FastAPI backend foundation.
+- SQLite database integration using SQLAlchemy.
+- Groq API connection for AI response generation.
+- Separate frontend and backend components.
+
+### Planned Features
+
+- Hindsight-powered persistent customer memory.
+- Customer-specific memory retrieval and isolation.
+- Context-aware responses using previous conversations.
+- Reflection over past interactions.
+- Improved customer support workflows.
+- Administrative dashboard.
+
+## 6. Technology Stack
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| Frontend | React | Customer chat interface |
+| Styling | Tailwind CSS | Responsive UI |
+| Frontend Tooling | Vite | Development and build tooling |
+| Backend | Python, FastAPI | API and application logic |
+| Database | SQLite | Application data and conversation storage |
+| ORM | SQLAlchemy | Database interaction |
+| LLM Integration | Groq API | AI response generation |
+| Persistent Memory | Hindsight (planned) | Retain, Recall, Reflect |
+
+## 7. System Architecture
+
+```text
+       +--------------------------+
+       |     Customer / User      |
+       +--------------------------+
+                   |
+                   v
+       +--------------------------+
+       |    React + Tailwind UI   |
+       |       Customer Chat      |
+       +--------------------------+
+                   |
+                   v
+       +--------------------------+
+       |      FastAPI Backend     |
+       |                          |
+       | - Request Handling       |
+       | - Customer Context       |
+       | - Conversation Management|
+       | - AI Response Logic      |
+       +--------------------------+
+              |           |
+              v           v
+       +------------+  +----------------+
+       | SQLite +   |  | Groq LLM API   |
+       | SQLAlchemy |  | Response       |
+       |            |  | Generation     |
+       +------------+  +----------------+
+              |
+              v
+       +--------------------------+
+       | Hindsight Memory         |
+       |                          |
+       | Retain -> Recall ->      |
+       | Reflect                  |
+       +--------------------------+
+```
+
+*Note: Hindsight is a planned component and is not yet integrated into the current application.*
+
+## 8. Project Structure
+
+```text
+memora/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── ...
+│
+├── backend/
+│   ├── app/
+│   ├── .env.example
+│   ├── requirements.txt
+│   └── ...
+│
+├── README.md
+└── .gitignore
+```
+
+This is a high-level overview. The exact files and folders may differ in the current repository.
+
+## 9. Getting Started
+
+### Prerequisites
+
+Install the following:
+
 - Python 3.10 or later
+- Node.js and npm
+- Git
+- Groq API Key
 
-## Run the backend (PowerShell terminal 1)
+### Step 1: Clone the Repository
 
-Memora keeps its single Python virtual environment at the **project root** in `.venv`. From the project root, create it once and install the backend dependencies into it:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+```bash
+git clone https://github.com/<your-username>/<your-repository-name>.git
+cd memora
 ```
 
-To start the API, change into `backend` so Python can import the `app` package, then use the same root environment's Python executable:
+Replace the URL with your actual GitHub repository URL.
 
-```powershell
+### Step 2: Set Up the Backend
+
+```bash
 cd backend
-..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8001
+python -m venv .venv
 ```
 
-The API uses port `8001`. On first startup, SQLAlchemy creates the SQLite file at `backend/data/memora.sqlite3`. Open `http://127.0.0.1:8001/api/v1/health` for the health response, or `http://127.0.0.1:8001/docs` for interactive API documentation.
+Activate the virtual environment.
 
-## Configure Groq (required for live AI replies)
-
-1. Create a Groq API key in your Groq account.
-2. Open `backend/.env` and paste the key after `GROQ_API_KEY=`. This file is ignored by Git. Never put the key in `frontend/.env`, React code, screenshots, or commits.
-3. Keep `GROQ_MODEL=openai/gpt-oss-20b` unless you want to configure another model currently enabled for your Groq account. The timeout defaults to 30 seconds.
-4. Restart the backend after editing the environment file; configuration is loaded at process startup.
-
-`backend/.env.example` contains variable names and a placeholder only. It is safe to commit; `backend/.env` is not.
-
-To make a small live request and verify the key/model before using the UI, open a terminal in `backend` and run:
+**Windows PowerShell:**
 
 ```powershell
-..\.venv\Scripts\python.exe -m app.check_groq
+.\.venv\Scripts\Activate.ps1
 ```
 
-## Run the frontend (PowerShell terminal 2)
+**macOS / Linux:**
 
-From the project root:
+```bash
+source .venv/bin/activate
+```
 
-```powershell
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file inside the backend directory and configure the required environment variables.
+
+Start the backend using the ASGI entry point configured in your project.
+
+For example, if your FastAPI application is exposed as `app` in `app/main.py`:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+If your project uses a different entry point, replace `app.main:app` with the correct import path.
+
+### Step 3: Set Up the Frontend
+
+Open a new terminal:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open the local address printed by Vite (usually `http://localhost:5173`). The API status should show as connected. Register or select a customer, start a conversation, and send a message. Memora saves your message, sends recent conversation history to Groq, saves Groq's reply as an assistant message, and displays both. If Groq is unavailable, the customer message is still kept in SQLite and the UI shows an error. The frontend reads the API base address from `VITE_API_BASE_URL` in `frontend/.env`; it defaults to `http://127.0.0.1:8001`. Restart Vite if changing this value.
+Open the local URL displayed by Vite in your terminal.
 
-## Test
+## 10. Environment Variables
 
-1. Start the backend and frontend in separate terminals.
-2. Visit the Vite page and confirm the API status is connected.
-3. Confirm Groq access using the live connection check above.
-4. Register or select a customer, start a conversation, and send a message. Confirm that both the customer message and AI reply appear.
-5. Refresh the browser and confirm the conversation and both messages are restored from SQLite.
-6. Visit `http://127.0.0.1:8001/api/v1/health` and confirm it returns `{"status":"ok","service":"memora-api"}`.
-7. In a terminal opened in `backend`, run `..\.venv\Scripts\python.exe -m pytest tests`.
-8. From the project root, run `npm run --prefix frontend build` for a production frontend build.
+Create a `.env` file inside the backend directory.
 
-VS Code is configured to use `.venv\Scripts\python.exe` through `.vscode/settings.json`. The same interpreter is used to install dependencies, run the API, and run tests; do not create a second virtual environment under `backend`.
+Example:
 
-## Important files
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-20b
+GROQ_TIMEOUT_SECONDS=30
+```
 
-- `backend/app/database.py` creates the SQLite engine and request-scoped SQLAlchemy sessions. SQLite foreign-key checks are enabled for each connection.
-- `backend/app/models/` defines the customer, conversation, and message tables and their one-to-many relationships.
-- `backend/app/schemas/` validates incoming request data and shapes API responses.
-- `backend/app/routers/` contains the health, customer, conversation, message, and AI chat-turn endpoints.
-- `backend/app/config.py` loads Groq configuration from the backend-only `.env` file.
-- `backend/app/services/ai_service.py` calls the official Groq Python SDK, applies the support prompt and timeout, and converts provider failures into safe messages.
-- `backend/app/check_groq.py` makes an optional small live request for verifying Groq key/model access.
-- `backend/tests/test_ai_service.py` and `backend/tests/test_database_api.py` mock Groq so automated tests do not need a real key or make paid provider calls.
-- `frontend/src/api/client.js` centralizes requests to FastAPI. `frontend/src/App.jsx` contains the registration, customer list, conversation, and AI chat interface.
+Keep your actual API key private.
 
-## API routes
+Never upload your `.env` file to GitHub.
 
-- `POST /api/v1/auth/register` — create an account and return a bearer session.
-- `POST /api/v1/auth/login` — verify credentials and return a bearer session.
-- `GET /api/v1/auth/me` — retrieve the current account; requires a bearer token.
-- `POST /api/v1/auth/logout` — revoke the current session; requires a bearer token.
-- `POST /api/v1/customers` — register a customer in the signed-in account; duplicate email returns `409`.
-- `GET /api/v1/customers` — list the signed-in account's customers.
-- `GET /api/v1/customers/{customer_id}` — retrieve one of the signed-in account's customers; missing or inaccessible IDs return `404`.
-- `POST /api/v1/conversations` — start an open conversation for an owned customer.
-- `GET /api/v1/customers/{customer_id}/conversations` — list an owned customer's conversations.
-- `POST /api/v1/conversations/{conversation_id}/messages` — submit message content for an owned conversation; the backend stores it as `customer`, then generates and stores an assistant reply when Groq is available.
-- `GET /api/v1/conversations/{conversation_id}/messages` — retrieve saved messages for an owned conversation in chronological order.
+Your `backend/.env.example` should contain only blank or placeholder values.
 
-For a customer message, `POST /api/v1/conversations/{conversation_id}/messages` now returns `customer_message`, `assistant_message`, and `ai_error`. If Groq fails after the customer message is saved, the endpoint still returns the stored customer message with `assistant_message: null` and a user-friendly `ai_error`; the UI can show the issue without losing what the customer wrote.
+## 11. Current Implementation Status
 
-## Authentication
+| Component | Status |
+|---|---|
+| React Frontend Foundation | Implemented |
+| FastAPI Backend Foundation | Implemented |
+| SQLite Integration | Implemented |
+| SQLAlchemy Integration | Implemented |
+| Groq API Connection | Implemented and connection-tested |
+| Hindsight Integration | Pending |
+| Retain–Recall–Reflect Workflow | Pending |
+| Customer-Specific Persistent Memory | Pending |
+| Memory-Based Response Improvement | Pending |
+| Complete Support Workflow | In Progress |
+| Admin Dashboard | Planned / In Progress |
 
-The sign-in/create-account screen uses the backend's `/api/v1/auth/register` and `/api/v1/auth/login` endpoints. Passwords are stored as scrypt hashes, bearer sessions expire after seven days, and workspace customer/conversation endpoints are scoped to the signed-in account. The first account created adopts existing unassigned customer records. The frontend stores the bearer token in browser local storage and sends it with API requests. Sign out revokes the current session.
+This table should be updated as each feature is implemented and tested.
 
-The database file and API are local-only. Hindsight, authentication, and memory features are not implemented; those remain for later phases. Keep all future provider secrets in backend-only environment configuration.
+## 12. Demo Scenario
 
-## Requirements reserved for later phases
+A useful demonstration should make the value of persistent memory visible.
 
-- Use the official Python SDK `hindsight-client`, checking its current official documentation before implementing SDK calls.
-- Configure Hindsight Cloud with backend-only `HINDSIGHT_BASE_URL` and `HINDSIGHT_API_KEY` variables, and use a separate memory bank for each customer.
-- Recall that customer's memories before generating a personalized response; use Hindsight reflect for deeper insights and recurring-problem analysis.
-- Handle memory-service errors without losing the chat and retry failed memory updates.
-- Keep Groq credentials on the backend, add role-based authorization for administrative actions, and include a dashboard Memory Insights section for remembered facts, recurring complaints, and successful solutions.
+1. Start a conversation with a customer about a support issue.
+2. Retain relevant customer context using Hindsight after integration.
+3. Begin a later conversation with the same customer.
+4. Ask a follow-up question that depends on the earlier interaction.
+5. Show the agent recalling the relevant context.
+6. Compare the result with a response generated without the relevant memory.
+
+This before-and-after demonstration will show how memory can make an AI support agent more useful than a stateless chatbot.
+
+## 13. Hackathon Alignment
+
+The HackwithHyderabad 4.0 problem statement, **"AI Agents That Learn Using Hindsight,"** emphasizes building AI applications that remember, recall, and improve over time.
+
+Memora addresses the customer-support use case by aiming to remember:
+
+- Customer history.
+- Previously reported issues.
+- Known problems.
+- Previous solutions.
+- Relevant conversation context.
+
+The project aligns with the hackathon judging criteria:
+
+| Judging Criteria | Weight | Memora's Approach |
+|---|---:|---|
+| Innovation | 30% | Applying persistent AI memory to customer support. |
+| Hindsight Memory | 25% | Making Retain, Recall, and Reflect central to the agent workflow. |
+| Technical Implementation | 20% | React, FastAPI, SQLite, Groq, and planned Hindsight integration. |
+| User Experience | 15% | Conversational customer support interface. |
+| Real-World Impact | 10% | Reducing repeated explanations and improving support continuity. |
+
+The hackathon also requires participants to download and use the Band AI desktop application. This is a participant requirement, not a runtime component of Memora.
+
+## 14. Future Enhancements
+
+- Complete and test Hindsight integration.
+- Implement Retain, Recall, and Reflect operations.
+- Add reliable customer-specific memory isolation.
+- Improve responses using relevant past conversations.
+- Add support-ticket and issue-history workflows.
+- Build an administrative dashboard.
+- Add automated tests for API endpoints and memory retrieval.
+- Evaluate response quality with and without memory.
+
+## 15. Security Notes
+
+- Store API keys in local environment files or a secure secrets manager.
+- Never commit `.env` files, credentials, or access tokens.
+- Keep `.env.example` free of real secrets.
+- Use synthetic or anonymized customer data in public demonstrations.
+- Ensure one customer's memory cannot be retrieved by another customer.
+
+## 16. Contributing
+
+Contributions and suggestions are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Run relevant checks and tests.
+5. Submit a pull request describing your changes.
+
+## 17. Acknowledgements
+
+- **HackwithHyderabad 4.0** – For the hackathon problem statement.
+- **Vectorize** – For Hindsight and its persistent-memory approach.
+- **Groq** – For LLM API access.
+- **React, FastAPI, SQLite, SQLAlchemy, and Tailwind CSS** – For the open-source technologies used in this project.
+
+### Useful Resources
+
+- [Hindsight Documentation](https://hindsight.vectorize.io/)
+- [Hindsight GitHub Repository](https://github.com/vectorize-io/hindsight)
+- [Hindsight Cloud](https://ui.hindsight.vectorize.io)
+- [Groq](https://groq.com/)
+- [Band AI](https://www.band.ai)
+- [Vectorize Self-Driving Agents](https://github.com/vectorize-io/self-driving-agents)
+
+---
+
+## Memora – Support That Remembers.
